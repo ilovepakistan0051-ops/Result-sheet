@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رزلٹ شیٹ ایپ</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 10px; min-height: 100vh; }
+        .app-container { max-width: 100%; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); overflow: hidden; }
+        .app-header { background: #2c3e50; color: white; padding: 15px; text-align: center; }
+        .app-header h1 { font-size: 18px; margin-bottom: 5px; }
+        .app-header h2 { font-size: 14px; color: #ecf0f1; }
+        .tab-container { display: flex; background: #34495e; }
+        .tab { flex: 1; padding: 12px; text-align: center; color: white; background: #34495e; border: none; font-size: 14px; cursor: pointer; }
+        .tab.active { background: #e74c3c; font-weight: bold; }
+        .tab-content { display: none; padding: 15px; }
+        .tab-content.active { display: block; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #2c3e50; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 2px solid #bdc3c7; border-radius: 8px; font-size: 16px; }
+        .btn { width: 100%; padding: 15px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin: 5px 0; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-danger { background: #e74c3c; color: white; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background: #34495e; color: white; }
+        .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 15px 0; }
+        .summary-item { background: #ecf0f1; padding: 15px; border-radius: 8px; text-align: center; }
+        .summary-value { font-size: 24px; font-weight: bold; color: #2c3e50; }
+        .summary-label { font-size: 12px; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="app-header">
+            <h1>ایلیمنٹری اینڈ سیکنڈری ایجوکیشن کوہستان لوئر</h1>
+            <h2>رزلٹ شیٹ سالانہ امتحان 2024</h2>
+        </div>
+
+        <div class="tab-container">
+            <button class="tab active" onclick="openTab('school')">اسکول انفارمیشن</button>
+            <button class="tab" onclick="openTab('student')">طالب علم شامل کریں</button>
+            <button class="tab" onclick="openTab('results')">رزلٹس</button>
+        </div>
+
+        <!-- اسکول انفارمیشن ٹیب -->
+        <div id="school" class="tab-content active">
+            <div class="form-group">
+                <label>کلستر / اسکول کا نام:</label>
+                <input type="text" id="schoolName" placeholder="اسکول کا نام درج کریں">
+            </div>
+            <div class="form-group">
+                <label>ایمس کوڈ:</label>
+                <input type="text" id="emisCode" placeholder="ایمس کوڈ">
+            </div>
+            <div class="form-group">
+                <label>کلاس:</label>
+                <input type="text" id="className" placeholder="کلاس">
+            </div>
+            <div class="form-group">
+                <label>سرکل:</label>
+                <input type="text" id="circle" placeholder="سرکل">
+            </div>
+            <button class="btn btn-success" onclick="openTab('student')">اگلا</button>
+        </div>
+
+        <!-- طالب علم شامل کریں ٹیب -->
+        <div id="student" class="tab-content">
+            <div class="form-group">
+                <label>ایڈمشن نمبر:</label>
+                <input type="text" id="addNo" placeholder="ایڈمشن نمبر">
+            </div>
+            <div class="form-group">
+                <label>طالب علم کا نام:</label>
+                <input type="text" id="studentName" placeholder="طالب علم کا نام">
+            </div>
+            <div class="form-group">
+                <label>والد کا نام:</label>
+                <input type="text" id="fatherName" placeholder="والد کا نام">
+            </div>
+            
+            <h3>نمبرات درج کریں</h3>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+                <div class="form-group"><label>انگریزی:</label><input type="number" id="engMarks"></div>
+                <div class="form-group"><label>اردو:</label><input type="number" id="urdMarks"></div>
+                <div class="form-group"><label>ریاضی:</label><input type="number" id="mathMarks"></div>
+                <div class="form-group"><label>اسلامیات:</label><input type="number" id="isMarks"></div>
+                <div class="form-group"><label>جنرل سائنس:</label><input type="number" id="gscMarks"></div>
+                <div class="form-group"><label>جنرل نالج:</label><input type="number" id="gkMarks"></div>
+                <div class="form-group"><label>سوشل اسٹڈیز:</label><input type="number" id="ssMarks"></div>
+                <div class="form-group"><label>ایم کیو:</label><input type="number" id="mqMarks"></div>
+                <div class="form-group"><label>نعرہ:</label><input type="number" id="nariraMarks"></div>
+                <div class="form-group"><label>تاریخ/جغرافیہ:</label><input type="number" id="hisGeoMarks"></div>
+                <div class="form-group"><label>ڈرائنگ:</label><input type="number" id="drawMarks"></div>
+                <div class="form-group"><label>عربی:</label><input type="number" id="arabicMarks"></div>
+            </div>
+
+            <button class="btn btn-primary" onclick="addStudent()">طالب علم شامل کریں</button>
+            <button class="btn btn-success" onclick="calculateResults(); openTab('results')">رزلٹس دیکھیں</button>
+        </div>
+
+        <!-- رزلٹس ٹیب -->
+        <div id="results" class="tab-content">
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-value" id="totalStudents">0</div>
+                    <div class="summary-label">کل طلبہ</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value" id="passedStudents">0</div>
+                    <div class="summary-label">پاس</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value" id="failedStudents">0</div>
+                    <div class="summary-label">فیل</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value" id="passPercentage">0%</div>
+                    <div class="summary-label">پاس فیصد</div>
+                </div>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table id="resultTable">
+                    <thead>
+                        <tr>
+                            <th>S.No</th><th>ایڈمشن</th><th>نام</th><th>والد</th><th>کل نمبر</th><th>فیصد</th><th>ریزلٹ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+
+            <button class="btn btn-primary" onclick="window.print()">پرنٹ کریں</button>
+            <button class="btn btn-danger" onclick="clearAll()">ڈیٹا صاف کریں</button>
+        </div>
+    </div>
+
+    <script>
+        let students = [];
+        let serialNo = 1;
+
+        function openTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function addStudent() {
+            const student = {
+                serial: serialNo++,
+                addNo: document.getElementById('addNo').value,
+                name: document.getElementById('studentName').value,
+                father: document.getElementById('fatherName').value,
+                marks: {
+                    eng: parseInt(document.getElementById('engMarks').value) || 0,
+                    urd: parseInt(document.getElementById('urdMarks').value) || 0,
+                    math: parseInt(document.getElementById('mathMarks').value) || 0,
+                    is: parseInt(document.getElementById('isMarks').value) || 0,
+                    gsc: parseInt(document.getElementById('gscMarks').value) || 0,
+                    gk: parseInt(document.getElementById('gkMarks').value) || 0,
+                    ss: parseInt(document.getElementById('ssMarks').value) || 0,
+                    mq: parseInt(document.getElementById('mqMarks').value) || 0,
+                    narira: parseInt(document.getElementById('nariraMarks').value) || 0,
+                    hisGeo: parseInt(document.getElementById('hisGeoMarks').value) || 0,
+                    draw: parseInt(document.getElementById('drawMarks').value) || 0,
+                    arabic: parseInt(document.getElementById('arabicMarks').value) || 0
+                }
+            };
+
+            students.push(student);
+            alert('طالب علم کامیابی سے شامل ہو گیا!');
+            
+            // Clear form
+            document.getElementById('addNo').value = '';
+            document.getElementById('studentName').value = '';
+            document.getElementById('fatherName').value = '';
+            document.querySelectorAll('input[type="number"]').forEach(input => input.value = '');
+        }
+
+        function calculateResults() {
+            let passed = 0;
+            let failed = 0;
+
+            students.forEach(student => {
+                const totalMarks = Object.values(student.marks).reduce((sum, mark) => sum + mark, 0);
+                student.totalMarks = totalMarks;
+                student.percentage = ((totalMarks / 1100) * 100).toFixed(2);
+                student.result = student.percentage >= 40 ? 'پاس' : 'فیل';
+                
+                if (student.result === 'پاس') passed++;
+                else failed++;
+            });
+
+            document.getElementById('totalStudents').textContent = students.length;
+            document.getElementById('passedStudents').textContent = passed;
+            document.getElementById('failedStudents').textContent = failed;
+            document.getElementById('passPercentage').textContent = students.length > 0 ? ((passed / students.length) * 100).toFixed(2) + '%' : '0%';
+
+            updateTable();
+        }
+
+        function updateTable() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+            
+            students.forEach(student => {
+                const row = `<tr>
+                    <td>${student.serial}</td>
+                    <td>${student.addNo}</td>
+                    <td>${student.name}</td>
+                    <td>${student.father}</td>
+                    <td>${student.totalMarks}</td>
+                    <td>${student.percentage}%</td>
+                    <td>${student.result}</td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function clearAll() {
+            if (confirm('کیا آپ واقعی سارا ڈیٹا ڈیلیٹ کرنا چاہتے ہیں؟')) {
+                students = [];
+                serialNo = 1;
+                updateTable();
+                document.getElementById('totalStudents').textContent = '0';
+                document.getElementById('passedStudents').textContent = '0';
+                document.getElementById('failedStudents').textContent = '0';
+                document.getElementById('passPercentage').textContent = '0%';
+            }
+        }
+    </script>
+</body>
+</html>
